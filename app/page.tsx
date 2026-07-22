@@ -1,8 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { generateClient } from "aws-amplify/data";
-import type { Schema } from "@/amplify/data/resource";
 import "./../app/app.css";
 import { Amplify } from "aws-amplify";
 import outputs from "@/amplify_outputs.json";
@@ -10,49 +8,35 @@ import "@aws-amplify/ui-react/styles.css";
 
 Amplify.configure(outputs);
 
-const client = generateClient<Schema>();
+type Meal = { id: string; name: string; description?: string };
+
+const initialMeals: Meal[] = [
+  { id: "1", name: "Spaghetti Bolognese" },
+  { id: "2", name: "Chicken Caesar Salad" },
+  { id: "3", name: "Sushi Platter" },
+  { id: "4", name: "Vegetable Stir-fry" },
+  { id: "5", name: "Beef Tacos" },
+  { id: "6", name: "Margherita Pizza" },
+  { id: "7", name: "Grilled Salmon" },
+];
 
 export default function App() {
-  const [todos, setTodos] = useState<Array<Schema["Todo"]["type"]>>([]);
-
-  function listTodos() {
-    client.models.Todo.observeQuery().subscribe({
-      next: (data) => setTodos([...data.items]),
-    });
-  }
+  const [meals, setMeals] = useState<Meal[]>([]);
 
   useEffect(() => {
-    listTodos();
+    setMeals(initialMeals);
   }, []);
-
-  function createTodo() {
-    client.models.Todo.create({
-      content: window.prompt("Todo content"),
-    });
-  }
-    
-  function deleteTodo(id: string) {
-    client.models.Todo.delete({ id })
-  }
 
   return (
     <main>
-      <h1>My todos</h1>
-      <button onClick={createTodo}>+ new</button>
+      <h1>My meals</h1>
       <ul>
-        {todos.map((todo) => (
-          <li 
-            onClick={() => deleteTodo(todo.id)}
-            key={todo.id}>{todo.content}
-          </li>
+        {meals.map((meal) => (
+          <li key={meal.id}>{meal.name}</li>
         ))}
       </ul>
       <div>
-        🥳 App successfully hosted. Try creating a new todo.
-        <br />
-        <a href="https://docs.amplify.aws/nextjs/start/quickstart/nextjs-app-router-client-components/">
-          Review next steps of this tutorial.
-        </a>
+        🥗 Liste mit 7 Gerichten angezeigt.
       </div>
     </main>
   );
