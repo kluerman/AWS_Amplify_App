@@ -18,6 +18,15 @@ export type Schema = ClientSchema<typeof schema>;
 
 export const data = defineData({
   schema,
+  // Configure Data to provision a DynamoDB table in AWS when you deploy
+  // This sets the storage provider for Data to use DynamoDB.
+  // No runtime code change is needed in the frontend; the Data client
+  // generated in the app will use the provisioned backend.
+  storage: {
+    provider: "dynamodb",
+    // optional: you can set a custom table name prefix or other options here
+    // tableNamePrefix: "myapp_",
+  },
   authorizationModes: {
     defaultAuthorizationMode: "apiKey",
     apiKeyAuthorizationMode: {
