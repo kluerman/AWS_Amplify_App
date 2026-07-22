@@ -8,16 +8,16 @@ import "@aws-amplify/ui-react/styles.css";
 
 Amplify.configure(outputs);
 
-type Meal = { id: string; name: string; description?: string };
+type Meal = { id: string; name: string; description?: string; portions: number };
 
 const initialMeals: Meal[] = [
-  { id: "1", name: "Spaghetti Bolognese" },
-  { id: "2", name: "Chicken Caesar Salad" },
-  { id: "3", name: "Sushi Platter" },
-  { id: "4", name: "Vegetable Stir-fry" },
-  { id: "5", name: "Beef Tacos" },
-  { id: "6", name: "Margherita Pizza" },
-  { id: "7", name: "Grilled Salmon" },
+  { id: "1", name: "Spaghetti Bolognese", portions: 1 },
+  { id: "2", name: "Chicken Caesar Salad", portions: 1 },
+  { id: "3", name: "Sushi Platter", portions: 1 },
+  { id: "4", name: "Vegetable Stir-fry", portions: 1 },
+  { id: "5", name: "Beef Tacos", portions: 1 },
+  { id: "6", name: "Margherita Pizza", portions: 1 },
+  { id: "7", name: "Grilled Salmon", portions: 1 },
 ];
 
 export default function App() {
